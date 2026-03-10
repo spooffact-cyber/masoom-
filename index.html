@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Masoom ❤️</title>
+    <style>
+        body { text-align: center; font-family: 'Arial', sans-serif; background-color: #ffe6e6; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; overflow: hidden; }
+        h1 { color: #d63384; }
+        .buttons { margin-top: 20px; position: relative; width: 100%; height: 100px; }
+        button { padding: 15px 30px; font-size: 1.2rem; border-radius: 10px; border: none; cursor: pointer; transition: 0.3s; }
+        #yesBtn { background-color: #4CAF50; color: white; }
+        #noBtn { background-color: #f44336; color: white; position: absolute; }
+        .gif_container img { width: 200px; border-radius: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="gif_container">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp6Znd6Znd6Znd6Znd6Znd6Znd6Znd6Znd6Znd6Znd6Znd6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZNo/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute Cat">
+    </div>
+    
+    <h1 id="question">Masoom, will you accept my video call? I want to show you something...</h1>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById("noBtn");
+        const yesBtn = document.getElementById("yesBtn");
+        const question = document.getElementById("question");
+        
+        let noCount = 0;
+        const messages = [
+            "I know you are kidding! 😜",
+            "Aise mat karo na... please? 🥺",
+            "Soch lo ek baar aur! 🧐",
+            "Mana kiya toh chocolate nahi milegi! 🍫"
+        ];
+
+        noBtn.addEventListener("click", () => {
+            if (noCount < messages.length) {
+                question.innerText = messages[noCount];
+                noCount++;
+            } else {
+                // Last stage: Button bhagne lagega
+                moveButton();
+            }
+        });
+
+        function moveButton() {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        }
+
+        noBtn.addEventListener("mouseover", () => {
+            if (noCount >= messages.length) moveButton();
+        });
+
+        yesBtn.addEventListener("click", () => {
+            question.innerText = "Yayyy! Coming on call in 2 minutes! ❤️🥰";
+            noBtn.style.display = "none";
+            document.querySelector(".gif_container img").src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp6Znd6Znd6Znd6Znd6Znd6Znd6Znd6Znd6Znd6Znd6Znd6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZNo/v1.Y2lkPTc5MGI3NjExZnRreHltcmM5M2p6YjR3Znd6Znd6Znd6Znd6Znd6Znd6Znd6/L8KcaUTXBvG/giphy.gif"; 
+        });
+    </script>
+</body>
+</html>
